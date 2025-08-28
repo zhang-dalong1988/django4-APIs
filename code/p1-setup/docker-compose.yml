@@ -1,0 +1,12 @@
+services:
+  # Python 应用服务
+  web:
+    build: .
+    container_name: python_web
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app
+    environment:
+      - DEBUG=1
+    restart: unless-stopped
